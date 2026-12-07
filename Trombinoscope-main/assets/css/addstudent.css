@@ -1,0 +1,264 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@200..800&display=swap");
+
+:root {
+  --violet-fonce: #2d0057;
+  --violet-moyen: #5b0fa8;
+  --violet-clair: #8b2be2;
+  --rose-accent: #c0397a;
+  --texte-blanc: #ffffff;
+  --texte-gris: #d0c0e8;
+  --fond-section: rgba(255, 255, 255, 0.07);
+  --bordure: rgba(255, 255, 255, 0.15);
+}
+
+
+body {
+  font-family: "Bebas Neue", sans-serif;
+  background: linear-gradient(
+    135deg,
+    var(--violet-fonce) 0%,
+    var(--violet-moyen) 60%,
+    #7a1060 100%
+  );
+  min-height: 100vh;
+  color: var(--texte-blanc);
+  margin: 0;
+  padding: 0;
+}
+
+
+.inscriptionfond {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+
+.inscrire-titre {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.inscrire-titre h1 {
+  font-size: 2rem;
+  color: var(--texte-blanc);
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--rose-accent);
+  display: inline-block;
+}
+
+
+
+.add_student_form {
+  background: var(--fond-section);
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  padding: 32px 36px;
+}
+
+
+
+.errors {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.errors li {
+  color: #ff8ab0;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.9rem;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(192, 57, 122, 0.25);
+}
+
+.errors li:last-child {
+  border-bottom: none;
+}
+
+.success-message {
+  color: #7fe8b2;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 22px 30px;
+}
+
+
+.last_name_add {
+  grid-column: 1;
+  grid-row: 1;
+}
+.first_name_add {
+  grid-column: 1;
+  grid-row: 2;
+}
+.grade_add {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.form-grid > div:has(#sentence) {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+.photo-zone {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.submit-div {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  body {
+    width: 100%;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .last_name_add,
+  .first_name_add,
+  .grade_add,
+  .form-grid > div:has(#sentence),
+  .photo-zone,
+  .submit-div {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--texte-gris);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+}
+
+
+input[type="text"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  color: var(--texte-blanc);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s;
+  resize: vertical;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--violet-clair);
+}
+
+input[type="text"]::placeholder,
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+select option {
+  background: var(--violet-fonce);
+  color: var(--texte-blanc);
+}
+
+textarea#sentence {
+  min-height: 120px;
+}
+
+
+
+.photo-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.photo-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border: 2px dashed var(--bordure);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.photo-label:hover {
+  border-color: var(--violet-clair);
+  background: rgba(139, 43, 226, 0.12);
+}
+
+.plus-icon {
+  font-size: 2rem;
+  color: var(--texte-gris);
+  line-height: 1;
+  user-select: none;
+}
+
+.photo-label-text {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.82rem;
+  color: var(--texte-gris);
+  text-align: center;
+  margin: 0;
+}
+
+
+button[type="submit"] {
+  width: 220px;
+  padding: 12px;
+  background: linear-gradient(90deg, var(--violet-clair), var(--rose-accent));
+  color: var(--texte-blanc);
+  border: none;
+  border-radius: 25px;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  margin-top: 5px;
+  transition:
+    opacity 0.2s,
+    transform 0.15s;
+}
+
+button[type="submit"]:hover {
+  opacity: 0.85;
+}
+
+button[type="submit"]:active {
+  transform: scale(0.97);
+}

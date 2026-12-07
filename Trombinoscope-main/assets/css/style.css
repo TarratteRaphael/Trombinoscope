@@ -1,0 +1,261 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@200..800&display=swap");
+
+:root {
+  --purple-dark: #1a0a2e;
+  --purple-header: #33058d;
+  --white: #ffffff;
+}
+
+body {
+   font-family: "Bebas Neue", sans-serif;
+  background-color: var(--purple-dark);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+main {
+  flex: 1;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 3rem;
+  background-color: var(--purple-header);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+header nav ul li a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.95rem;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+
+header nav ul li a:hover {
+  opacity: 1;
+}
+
+header a:last-child img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #333;
+}
+
+.Titre {
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 4rem;
+  background: linear-gradient(160deg, #2d0a5e 0%, #6b2fa0 50%, #c2185b 100%);
+  overflow: hidden;
+}
+
+.Titre > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+  z-index: 0;
+}
+
+.Titre h1 {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  max-width: 600px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+}
+
+.section-content {
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 5rem;
+}
+
+.section-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(6px) brightness(0.35) saturate(1.5);
+  transform: scale(1.05);
+  z-index: 0;
+}
+
+.section-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.section-img-wrap img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+
+.section-text h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 1.2rem;
+  line-height: 1.3;
+}
+
+.section-text p {
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.section-content.no-bg {
+  background-color: #200840;
+}
+.btn-trombo {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.8rem 2rem;
+  background: linear-gradient(135deg, #7c5cfc, #c2185b);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 2rem;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 4px 20px rgba(124, 92, 252, 0.4);
+}
+
+.btn-trombo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(124, 92, 252, 0.55);
+}
+/* FOOTR */
+footer {
+  background-color: var(--purple-header);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  text-align: center;
+}
+
+footer img[alt="Logo La Manu Footer"] {
+  height: 36px;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+}
+
+footer div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+}
+
+footer div a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-size: 0.82rem;
+}
+
+footer div a:hover {
+  color: var(--white);
+}
+
+footer p {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 1rem 1.5rem;
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  .tag,
+  li {
+    text-align: center;
+  }
+  .Titre {
+    padding: 3rem 1.5rem;
+    min-height: 360px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .section-content {
+    padding: 3rem 1.5rem;
+  }
+
+  .section-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .reverse .section-text {
+    order: 2;
+  }
+
+  .reverse .section-img-wrap {
+    order: 1;
+  }
+  div.section-text {
+    text-align: center;
+  }
+}
